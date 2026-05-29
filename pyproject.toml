@@ -1,0 +1,9 @@
+[project]
+name = "python-module-14-3"
+version = "0.1.0"
+description = "Automate displaying EKS cluster information"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "boto3>=1.43.17",
+]

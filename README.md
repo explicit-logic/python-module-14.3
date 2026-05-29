@@ -1,8 +1,4 @@
-# Module 14 - Automation with Python
-
-This repository contains a demo project created as part of my **DevOps studies** in the [TechWorld with Nana – DevOps Bootcamp](https://www.techworld-with-nana.com/devops-bootcamp).
-
-**Demo Project:** Automate displaying EKS cluster information
+# Automate displaying EKS cluster information
 
 **Technologies used:** Python, Boto3, AWS EKS
 
@@ -14,7 +10,11 @@ This repository contains a demo project created as part of my **DevOps studies**
 
 ## Prerequisites
 
-Install Python dependencies with [uv](https://docs.astral.sh/uv/):
+- [Python 3.12+](https://www.python.org/downloads/) and [uv](https://docs.astral.sh/uv/) for dependency management
+- [Terraform](https://developer.hashicorp.com/terraform/install) for provisioning the EKS cluster
+- An AWS account with permissions to manage EKS, EC2, and VPC resources
+
+Install Python dependencies:
 
 ```shell
 uv sync
@@ -37,19 +37,22 @@ region = us-east-1
 
 ---
 
-Overview
+## Overview
 
 ![](./images/overview.png)
 
-### Create EKS cluster with TF
+### 1. Provision the EKS cluster with Terraform
 
-Create a vars file
+Copy the example variables file and adjust values as needed:
+
 ```sh
 cp terraform.tfvars.example terraform.tfvars
 ```
 
-Apply terraform
+Review the planned changes, then apply:
+
 ```sh
+terraform init
 terraform plan
 terraform apply
 ```
@@ -58,21 +61,23 @@ terraform apply
 
 ![](./images/instances.png)
 
+### 2. Run the status check script
 
-### Implementation
-
-Run
+With the cluster running, fetch its status and information:
 
 ```sh
 python3 eks-status-checks.py
 ```
 
-Result
 ![](./images/cluster-info.png)
 
-### Clean up
+### 3. Clean up
 
-Run
+Tear down the cluster and all associated resources:
+
 ```sh
 terraform destroy
 ```
+
+---
+Reference: https://www.techworld-with-nana.com/devops-bootcamp
